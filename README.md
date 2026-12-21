@@ -7,11 +7,13 @@ Mokiva runs a realistic interview session: it asks one question at a time, gives
 ## Features
 
 - **Mock interview coaching** — technical questions with concise, practical feedback
+- **Role-specific interviews** — paste a job description to get questions based on the role's responsibilities and tech stack
 - **Multi-model support** — switch between OpenAI, Gemini, and Groq models
 - **Streaming replies** — coach responses appear as they are generated
 - **Text and voice input** — type answers or record with your microphone
 - **Speech transcription** — voice answers transcribed with Whisper via Groq
 - **Spoken feedback** — microphone answers get a spoken coach reply (OpenAI text-to-speech)
+- **Restart button** — clear the conversation and start over, keeping your model and job description
 - **Gradio UI** — simple chat interface for interview practice
 
 ## Getting started
@@ -30,7 +32,7 @@ Mokiva runs a realistic interview session: it asks one question at a time, gives
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install openai python-dotenv gradio
+pip install -r requirements.txt
 ```
 
 3. Add your API keys to a `.env` file in the project root:
@@ -48,16 +50,19 @@ Voice input needs a Groq key (Whisper). Spoken replies need an OpenAI key, even 
 ## How to use
 
 1. Pick a model from the dropdown.
-2. Start the interview in the chat (or wait for the coach to ask the first question).
-3. Answer by typing in the text box, or record with the microphone.
-4. Review the coach’s feedback. Typed answers stay as text. Recorded answers also play the reply aloud.
-5. Continue with the next question, or ask to stop whenever you want to end the session.
+2. (Optional) Paste a job description into the position description box for role-specific questions. Leave it empty for a general interview.
+3. Start the interview by sending your first message in the chat (for example, "I'm ready").
+4. Answer by typing in the text box, or record with the microphone.
+5. Review the coach’s feedback. Typed answers stay as text. Recorded answers also play the reply aloud.
+6. Continue with the next question, or ask to stop whenever you want to end the session.
+7. Click **Restart interview** to clear the chat and begin a new session.
 
 ## Project structure
 
 ```
 Mokiva-AI/
 ├── mock_interview.ipynb   # Prototype: Gradio UI + interview logic
+├── requirements.txt       # Python dependencies
 └── README.md
 ```
 
