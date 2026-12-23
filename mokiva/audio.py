@@ -52,7 +52,12 @@ def join_wavs(wavs):
         for i, data in enumerate(wavs):
             with wave.open(io.BytesIO(data), "rb") as reader:
                 if i == 0:
-                    writer.setparams(reader.getparams())
+                    # Groq streams WAVs with a placeholder length in the header (nframes=2**31-1),
+                    # so copy the format only and let the writer compute the real length.
+                    writer.setnchannels(reader.getnchannels())
+                    writer.setsampwidth(reader.getsampwidth())
+                    writer.setframerate(reader.getframerate())
+                # readframes returns only the audio actually present, not the header's claim
                 writer.writeframes(reader.readframes(reader.getnframes()))
     return out.getvalue()
 
