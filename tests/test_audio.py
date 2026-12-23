@@ -80,3 +80,8 @@ def test_text_to_speech_falls_back_to_openai(monkeypatch):
 
     assert audio_module.text_to_speech("Hello there.")
     assert clients["openai"].inputs == ["Hello there."]
+
+
+def test_text_to_speech_returns_none_when_both_fail(monkeypatch):
+    monkeypatch.setattr(audio_module, "get_client", lambda provider: FakeSpeechClient(fail=True))
+    assert audio_module.text_to_speech("Hello there.") is None

@@ -85,6 +85,10 @@ def text_to_speech(text):
         with ThreadPoolExecutor(max_workers=4) as pool:
             wavs = list(pool.map(_orpheus_speech, chunks))
         return join_wavs(wavs)
-    except Exception:
-        logger.exception("Groq Orpheus TTS failed, falling back to OpenAI TTS")
+    except Exception as e:
+        logger.warning("Groq Orpheus TTS failed (%s), falling back to OpenAI TTS", e)
+    try:
         return _openai_speech(text)
+    except Exception as e:
+        logger.warning("OpenAI TTS failed too (%s), replying without audio", e)
+        return None
