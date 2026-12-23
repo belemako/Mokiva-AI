@@ -55,6 +55,19 @@ def test_join_wavs_concatenates_frames():
         assert w.getframerate() == 24000
 
 
+def test_join_wavs_handles_streaming_header_with_placeholder_length():
+    # Groq returns WAVs whose header claims 2**31-1 frames
+    def streaming_wav(frames):
+        data = bytearray(make_wav(frames))
+        data[4:8] = (0x7FFFFFFF).to_bytes(4, "little")
+        data[40:44] = (0x7FFFFFFF).to_bytes(4, "little")
+        return bytes(data)
+
+    joined = audio_module.join_wavs([streaming_wav(b"\x01\x00" * 3), streaming_wav(b"\x02\x00" * 5)])
+    with wave.open(io.BytesIO(joined)) as w:
+        assert w.getnframes() == 8
+
+
 @pytest.mark.parametrize("text", ["", "   ", None])
 def test_text_to_speech_empty(text):
     assert audio_module.text_to_speech(text) is None
