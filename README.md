@@ -71,7 +71,7 @@ python app.py
 
 Then open http://127.0.0.1:7860 in your browser.
 
-Voice input needs a Groq key (Whisper). Spoken replies need an OpenAI key, even when the interview model is Gemini or Groq.
+Voice input needs a Groq key (Whisper). Spoken replies use Groq Orpheus TTS, which requires your Groq org admin to accept the model terms once in the [Groq playground](https://console.groq.com/playground?model=canopylabs%2Forpheus-v1-english). If Orpheus is unavailable, replies fall back to OpenAI TTS, which needs an OpenAI key.
 
 ## How to use
 
@@ -130,6 +130,6 @@ Mokiva-AI/
 - [OpenAI](https://openai.com/) / Gemini / Groq (OpenAI-compatible APIs)
 - [Gradio](https://www.gradio.app/) for the chat UI
 - Whisper (`whisper-large-v3` via Groq) for audio transcription
-- OpenAI text-to-speech (`gpt-4o-mini-tts`) for spoken coach replies
+- Groq Orpheus text-to-speech (`canopylabs/orpheus-v1-english`) for spoken coach replies, with OpenAI `gpt-4o-mini-tts` as a fallback
 - `python-dotenv` for API key management
 - `pytest` and GitHub Actions for testing
