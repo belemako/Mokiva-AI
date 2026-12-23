@@ -24,8 +24,13 @@ MODELS = {
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 TRANSCRIBE_MODEL = "whisper-large-v3"
-TTS_MODEL = "gpt-4o-mini-tts"
-TTS_VOICE = "onyx"
+# Groq Orpheus: WAV only, max 200 characters per request
+TTS_MODEL = "canopylabs/orpheus-v1-english"
+TTS_VOICE = "troy"
+TTS_MAX_CHARS = 200
+# used when Orpheus fails (e.g. terms not yet accepted in the Groq console)
+FALLBACK_TTS_MODEL = "gpt-4o-mini-tts"
+FALLBACK_TTS_VOICE = "onyx"
 
 
 @lru_cache(maxsize=None)
